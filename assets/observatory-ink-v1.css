@@ -1,0 +1,27 @@
+/* Sakura ink — text only. The monitoring state, icons, type metrics and surfaces keep the theme defaults. */
+.dashboard-intro {
+  --ink-blossom: #842e56; /* deep cherry, tuned for large serif type on pale pink */
+  --ink-seal: #954461;
+  --ink-number: #493447;
+  --ink-label: #674657;
+  --ink-note: #705c68;
+}
+[data-theme="dark"] .dashboard-intro {
+  --ink-blossom: #ffc1d5;
+  --ink-seal: #e8a5bc;
+  --ink-number: #f6e4ed;
+  --ink-label: #e2c2d0;
+  --ink-note: #cfbac7;
+}
+@media not (forced-colors: active) {
+  .theme-shell .dashboard-intro .di-identity h1 {color:var(--ink-blossom)}
+  .theme-shell .dashboard-intro .di-identity .di-kicker > span {color:var(--ink-seal)}
+  .theme-shell .dashboard-intro .di-stat .di-reading strong {color:var(--ink-number)}
+  .theme-shell .dashboard-intro .di-stat .di-label,
+  .theme-shell .dashboard-intro .di-stat .di-detail b {color:var(--ink-label)}
+  .theme-shell .dashboard-intro .di-identity .di-subtitle,
+  .theme-shell .dashboard-intro .di-stat .di-reading small,
+  .theme-shell .dashboard-intro .di-stat .di-reading > span,
+  .theme-shell .dashboard-intro .di-stat .di-detail > span:not([class]),
+  .theme-shell .dashboard-intro .di-stat .di-detail:not(:has(svg, .di-off-dot)) {color:var(--ink-note)}
+}
