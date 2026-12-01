@@ -1,0 +1,37 @@
+/* Sakura ink — text only. The monitoring state, icons, type metrics and surfaces keep the theme defaults. */
+.dashboard-intro {
+  --ink-blossom: #842e56; /* deep cherry, tuned for large serif type on pale pink */
+  --ink-seal: #954461;
+  --ink-number: #493447;
+  --ink-label: #674657;
+  --ink-note: #705c68;
+}
+[data-theme="dark"] .dashboard-intro {
+  --ink-blossom: #ffc1d5;
+  --ink-seal: #e8a5bc;
+  --ink-number: #f6e4ed;
+  --ink-label: #e2c2d0;
+  --ink-note: #cfbac7;
+}
+/* The four instrument readings pick up their existing icon inks; the small
+   captions keep the same neutral ink. Prices use the existing neutral palette. */
+.dashboard-intro .di-stat.di-nodes   { --ink-number:#276b59; --ink-label:#385d50 }
+.dashboard-intro .di-stat.di-traffic { --ink-number:#993b62; --ink-label:#7b445c }
+.dashboard-intro .di-stat.di-speed   { --ink-number:#665083; --ink-label:#63516f }
+.dashboard-intro .di-stat.di-region  { --ink-number:#8a495e; --ink-label:#744c5a }
+[data-theme="dark"] .dashboard-intro .di-stat.di-nodes   { --ink-number:#a1dfc7; --ink-label:#bbd6ca }
+[data-theme="dark"] .dashboard-intro .di-stat.di-traffic { --ink-number:#f5a4c1; --ink-label:#e4b6c7 }
+[data-theme="dark"] .dashboard-intro .di-stat.di-speed   { --ink-number:#d2b7ee; --ink-label:#d1bddc }
+[data-theme="dark"] .dashboard-intro .di-stat.di-region  { --ink-number:#edb1bc; --ink-label:#debbc2 }
+@media not (forced-colors: active) {
+  .theme-shell .dashboard-intro .di-identity h1 {color:var(--ink-blossom)}
+  .theme-shell .dashboard-intro .di-identity .di-kicker > span {color:var(--ink-seal)}
+  .theme-shell .dashboard-intro .di-stat .di-reading strong {color:var(--ink-number)}
+  .theme-shell .dashboard-intro .di-stat .di-label,
+  .theme-shell .dashboard-intro .di-stat .di-detail b {color:var(--ink-label)}
+  .theme-shell .dashboard-intro .di-identity .di-subtitle,
+  .theme-shell .dashboard-intro .di-stat .di-reading small,
+  .theme-shell .dashboard-intro .di-stat .di-reading > span,
+  .theme-shell .dashboard-intro .di-stat .di-detail > span:not([class]),
+  .theme-shell .dashboard-intro .di-stat .di-detail:not(:has(svg, .di-off-dot)) {color:var(--ink-note)}
+}
