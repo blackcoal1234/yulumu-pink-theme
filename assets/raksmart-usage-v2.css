@@ -1,0 +1,117 @@
+/* The provider sets the allowance. The two interface counters are observational only. */
+.node-card .billing-live {
+  container:rak / inline-size;
+  font-variant-numeric:tabular-nums;
+  color:var(--ink);
+}
+.rak-ledger {
+  grid-column:1/-1;
+  display:grid;
+  gap:12px;
+  min-width:0;
+  font-size:.77rem;
+  color:var(--muted);
+  line-height:1.4;
+}
+.rak-plan {
+  display:grid;
+  align-items:center;
+  min-width:0;
+  grid-template-columns:minmax(0,1fr) auto;
+  grid-template-areas:"title title" "amount rate" "bar bar" "balance reset" "stamp stamp";
+  gap:6px 8px;
+}
+.rak-title {
+  grid-area:title;
+  display:flex;
+  flex-wrap:wrap;
+  gap:4px 9px;
+  align-items:center;
+}
+.rak-title h4,.rak-source {color:var(--ink);font-size:.83rem;font-weight:680;line-height:1.4;margin:0;}
+@container rak (min-width:270px) {
+  [data-accent=dawn] .rak-title h4::before {
+    content:"";display:inline-block;width:13px;height:8px;margin-inline-end:6px;
+    border-radius:10px 10px 0 0;border-bottom:2px solid var(--edition-paper);
+    background:var(--accent);box-shadow:0 1px var(--accent);
+  }
+}
+.rak-kind {
+  color:var(--accent);
+  background:color-mix(in srgb,var(--accent) 7%,transparent);
+  font-size:.69rem;
+  font-weight:600;
+  padding:2px 7px;
+  border:1px solid color-mix(in srgb,var(--accent) 16%,transparent);
+  border-radius:99px;
+}
+.rak-amount {
+  grid-area:amount;
+  font-size:clamp(1.25rem,4.7cqw,1.63rem);
+  color:var(--accent);
+  letter-spacing:-.035em;
+  line-height:1.23;
+  font-weight:750;
+  overflow-wrap:anywhere;
+}
+.rak-amount small {font-size:.84rem;letter-spacing:0;color:var(--muted);font-weight:550;white-space:nowrap;}
+.rak-rate {grid-area:rate;justify-self:end;font-size:.93rem;font-weight:750;color:var(--accent);}
+.rak-bar {
+  grid-area:bar;
+  background:color-mix(in srgb,var(--accent) 14%,transparent);
+  height:7px;
+  border-radius:99px;
+  overflow:hidden;
+}
+.rak-bar i {display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 62%,var(--edition-tint)),var(--accent));}
+.rak-balance {grid-area:balance;}
+.rak-balance b {color:var(--ink);font-weight:680;}
+.rak-reset {grid-area:reset;justify-self:end;}
+.rak-stamp {grid-area:stamp;font-size:.72rem;}
+.rak-probe {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  border-top:1px solid var(--line);
+  padding-top:10px;
+  gap:5px 12px;
+  align-content:center;
+}
+.rak-source {grid-column:1/-1;font-size:.76rem;color:var(--muted);font-weight:600;}
+.rak-gap {grid-column:1/-1;font-size:.71rem;line-height:1.45;color:var(--accent);overflow-wrap:anywhere;}
+.billing-live[data-old="true"] :is(.rak-rate,.rak-amount) {color:var(--muted);}
+.billing-live[data-old="true"] .rak-bar i {background:var(--muted);}
+.rak-counter {display:grid;gap:1px;min-width:0;}
+.rak-counter i {font-style:normal;font-weight:700;margin-inline-end:5px;color:var(--node-blue);}
+.rak-tx i {color:var(--node-rose);}
+.rak-counter b {font-weight:670;font-size:.95rem;color:var(--ink);overflow-wrap:anywhere;}
+.billing-live:is([data-state=waiting],[data-state=expired],[data-state=error]) .rak-plan {
+  grid-template-areas:"title title" "amount status" "stamp stamp";
+  grid-template-columns:auto 1fr;
+  align-content:center;
+}
+.rak-unavailable {grid-area:status;}
+@container rak (max-width:270px) {
+  .rak-plan {grid-template-areas:"title title" "amount rate" "bar bar" "balance balance" "reset reset" "stamp stamp";gap:4px;}
+  .rak-reset {justify-self:start;}
+  .rak-amount small {font-size:.74rem;}
+}
+@container rak (min-width:500px) {
+  .rak-ledger {grid-template-columns:minmax(0,1.65fr) minmax(165px,1fr);gap:clamp(16px,2.8cqw,38px);}
+  .rak-probe {border-top:0;border-inline-start:1px solid var(--line);padding:0 0 0 clamp(16px,2.8cqw,38px);}
+}
+@container rak (min-width:780px) {
+  .rak-ledger {grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);}
+  .rak-plan {
+    grid-template-areas:"title balance rate" "amount bar bar" "stamp reset reset";
+    grid-template-columns:minmax(250px,1.35fr) minmax(112px,1fr) auto;
+    gap:4px 12px;
+  }
+  .rak-reset {justify-self:start;}
+  .rak-source {font-size:.8rem;}
+  .rak-probe {align-content:space-between;}
+  .rak-counter b {font-size:1.02rem;}
+}
+@media (forced-colors:active) {
+  .rak-bar {outline:1px solid CanvasText;}
+  .rak-bar i {background:Highlight;forced-color-adjust:none;}
+}
